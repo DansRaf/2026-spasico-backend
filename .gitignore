@@ -1,0 +1,15 @@
+# Build results (Hasil kompilasi ASP.NET)
+[Dd]ebug/
+[Rr]elease/
+bin/
+obj/
+
+# User-specific files
+*.user
+*.userosscache
+.vs/
+
+# Security (Sesuai panduan tugas)
+.env
+.env.example
+*.swp
