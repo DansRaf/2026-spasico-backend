@@ -5,6 +5,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddOpenApi();
+builder.Services.AddOpenApi();
+builder.Services.AddSwaggerGen(); // Tambahkan ini
 
 // Ambil Connection String dari appsettings.json
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -17,14 +19,18 @@ builder.Services.AddControllers();
 
 var app = builder.Build();
 
+app.MapControllers();
+
 // ... sisa kode di bawahnya (app.UseHttpsRedirection, dll)
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
-
+// app.UseHttpsRedirection();
 app.UseHttpsRedirection();
 
 var summaries = new[]

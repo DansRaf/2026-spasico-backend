@@ -33,6 +33,9 @@ namespace SpasicoApi.Migrations
                     b.Property<DateTime>("BookingDate")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("RequesterName")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -54,6 +57,7 @@ namespace SpasicoApi.Migrations
                         {
                             Id = 1,
                             BookingDate = new DateTime(2026, 2, 13, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
                             RequesterName = "DansRaf",
                             RoomName = "Lab Jaringan",
                             Status = "Approved"
@@ -62,6 +66,7 @@ namespace SpasicoApi.Migrations
                         {
                             Id = 2,
                             BookingDate = new DateTime(2026, 2, 14, 14, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
                             RequesterName = "Budi",
                             RoomName = "Aula Utama",
                             Status = "Pending"
